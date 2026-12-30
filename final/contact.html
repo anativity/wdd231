@@ -5,16 +5,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="Contact ANA Violin Studio to schedule lessons or ask questions about violin instruction.">
-    <meta name="author" content="Amanda Adams">
-    <title>Contact | ANA Violin Studio</title>
+        content="Contact ANA Carlson Violin Studio to schedule lessons or ask questions about violin instruction.">
+    <meta name="author" content="Amanda Carlson">
+    <title>Contact | ANA Carlson Violin Studio</title>
 
     <link rel="icon" href="images/favicon.ico">
 
-    <meta property="og:title" content="Contact | ANA Violin Studio">
+    <meta property="og:title" content="Contact | ANA Carlson Violin Studio">
     <meta property="og:description"
-        content="Reach out to ANA Violin Studio to inquire about violin lessons, availability, or musical opportunities.">
-    <meta property="og:image" content="https://anativity.github.io/wdd231/final/images/hero.svg">
+        content="Reach out to ANA Carlson Violin Studio to inquire about violin lessons, availability, or musical opportunities.">
+    <meta property="og:image" content="https://anativity.github.io/wdd231/final/images/share-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Amanda Carlson playing the violin">
+    <meta name="twitter:card" content="summary_large_image">
     <meta property="og:url" content="https://anativity.github.io/wdd231/final/contact.html">
     <meta property="og:type" content="website">
 
@@ -31,14 +35,17 @@
 <body>
     <header>
 
-        <img src="images/hero.svg" alt="ANA Violin Studio Logo" class="logo">
+        <a href="index.html">
+            <img src="images/hero.svg" alt="ANA Carlson Violin Studio Logo" class="logo">
+        </a>
 
         <button id="menu-button" aria-label="Menu"></button>
         <nav id="nav-menu">
             <a href="index.html">Home</a>
             <a href="listening-library.html">Listening Library</a>
             <a href="lessons.html">Lessons</a>
-            <a href="contact.html" class="active">Contact</a>
+            <a href="basics.html">Violin Basics</a>
+            <a href="contact.html" aria-current="page">Contact</a>
         </nav>
     </header>
 
@@ -53,7 +60,9 @@
             </p>
         </section>
 
-        <form action="thankyou.html" method="get">
+        <form action="https://formspree.io/f/xjgpnjbw" method="POST">
+            <input type="hidden" name="_next" value="https://anativity.github.io/wdd231/final/thankyou.html">
+            <input type="hidden" name="_subject" value="New inquiry from ANA Carlson Violin Studio website">
             <label for="name">Name</label>
             <input id="name" name="name" required>
 
@@ -68,13 +77,8 @@
     </main>
 
     <footer>
-        <p>&copy; <span id="currentyear"></span> ANA Violin Studio</p>
+        <p>&copy; <span id="currentyear"></span> ANA Carlson Violin Studio</p>
         <p>Last Modified: <span id="lastModified"></span></p>
-        <p>
-            <a href="https://youtu.be/zmUyy4h_i1U" target="_blank" rel="noopener noreferrer">
-                Project Demonstration Video
-            </a>
-        </p>
     </footer>
 
 </body>
