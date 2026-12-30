@@ -5,15 +5,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Listen & Explore | ANA Violin Studio</title>
+    <title>Listen & Explore | ANA C Studio</title>
 
     <meta name="description"
-        content="Explore chamber, solo, and symphonic violin repertoire through ANA Violin Studio's Listening Library.">
-    <meta name="author" content="Amanda Adams">
-    <meta property="og:title" content="Listening Library | ANA Violin Studio">
+        content="Explore chamber, solo, and symphonic violin repertoire through ANA C Studio's Listening Library.">
+    <meta name="author" content="Amanda Carlson">
+    <meta property="og:title" content="Listening Library | ANA C Studio">
     <meta property="og:description"
         content="Discover curated violin repertoire designed to inspire developing musicians.">
-    <meta property="og:image" content="https://anativity.github.io/wdd231/final/images/hero.svg">
+    <meta property="og:image" content="https://anativity.github.io/wdd231/final/images/share-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Amanda Carlson playing the violin">
+    <meta name="twitter:card" content="summary_large_image">
     <meta property="og:url" content="https://anativity.github.io/wdd231/final/listening-library.html">
     <meta property="og:type" content="website">
 
@@ -34,15 +38,16 @@
 <body>
     <header>
         <a href="index.html">
-            <img src="images/hero.svg" alt="ANA Violin Studio Logo" class="logo">
+            <img src="images/hero.svg" alt="ANA C Studio Logo" class="logo">
         </a>
 
         <button id="menu-button" aria-label="Menu"></button>
         <nav id="nav-menu">
             <a href="index.html">Home</a>
-            <a href="listening-library.html" class="active">Listening
-                Library</a>
+            <a href="listening-library.html" aria-current="page">Listening Library</a>
             <a href="lessons.html">Lessons</a>
+            <a href="basics.html">Violin Basics</a>
+            <a href="contact.html">Contact</a>
         </nav>
     </header>
 
@@ -59,15 +64,15 @@
         </section>
 
         <div class="library-accordion">
-            <button class="accordion-button" data-category="chamber">
+            <button class="accordion-button" data-category="chamber" aria-controls="library-cards" aria-expanded="false">
                 Chamber Works
             </button>
 
-            <button class="accordion-button" data-category="solo">
+            <button class="accordion-button" data-category="solo" aria-controls="library-cards" aria-expanded="false">
                 Solo Works
             </button>
 
-            <button class="accordion-button" data-category="symphonic">
+            <button class="accordion-button" data-category="symphonic" aria-controls="library-cards" aria-expanded="false">
                 Symphonic Works
             </button>
         </div>
@@ -83,19 +88,13 @@
             <p id="dialog-performer"></p>
             <p id="dialog-style"></p>
 
-            <button id="close-dialog" type="button">x</button>
+            <button id="close-dialog" type="button" aria-label="Close">&times;</button>
         </dialog>
 
     </main>
 
     <footer>
-        <p>&copy; <span id="currentyear"></span> ANA Violin Studio</p>
-        <p>Last Modified: <span id="lastModified"></span></p>
-        <p>
-            <a href="https://youtu.be/zmUyy4h_i1U" target="_blank" rel="noopener noreferrer">
-                Project Demonstration Video
-            </a>
-        </p>
+        <p>&copy; <span id="currentyear"></span> ANA C Studio</p>
     </footer>
 
 </body>

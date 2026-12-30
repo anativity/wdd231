@@ -1,6 +1,4 @@
 const libraryCards = document.querySelector("#library-cards");
-const libraryHeading = document.querySelector("#library-heading");
-const libraryDescription = document.querySelector("#library-description");
 const accordionButtons = document.querySelectorAll(".accordion-button");
 
 const dialog = document.querySelector("#piece-dialog");
@@ -11,43 +9,10 @@ const dialogComposer = document.querySelector("#dialog-composer");
 const dialogPerformer = document.querySelector("#dialog-performer");
 const dialogStyle = document.querySelector("#dialog-style");
 
-const API_KEY = "AIzaSyDj38XKEwRBZ3IN8oHEvjJC-JfUr5oQ0FM";
 const DATA_URL = "data/repertoire.json";
 
 let repertoire = [];
 let youtubeVideos = new Map();
-
-const categoryDescriptions = {
-    chamber:
-        "Discover the collaborative artistry of small ensembles through string quartets, piano trios, and modern chamber works.",
-    solo:
-        "Explore the expressive range of the violin through unaccompanied works, accompanied solos, sacred selections, and crossover music.",
-    symphonic:
-        "Experience the violin within the richness of the orchestra through symphonies, concertos, orchestral features, film music, and sacred works."
-};
-
-async function fetchYouTubeVideos(videoIds) {
-    const allVideos = [];
-
-    for (let i = 0; i < videoIds.length; i += 50) {
-        const chunk = videoIds.slice(i, i + 50);
-
-        const response = await fetch(
-            `https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails&id=${chunk.join(",")}&key=${API_KEY}`
-        );
-
-        if (!response.ok) {
-            const errorDetails = await response.json();
-            console.error("YouTube API error details:", errorDetails);
-            throw new Error("Unable to load YouTube video data.");
-        }
-
-        const data = await response.json();
-        allVideos.push(...data.items);
-    }
-
-    return allVideos;
-}
 
 async function loadRepertoire() {
     try {
@@ -58,14 +23,6 @@ async function loadRepertoire() {
         }
 
         repertoire = await response.json();
-
-        const videoIds = [...new Set(repertoire.map(piece => piece.videoId))];
-
-        const youtubeItems = await fetchYouTubeVideos(videoIds);
-
-        youtubeVideos = new Map(
-            youtubeItems.map(video => [video.id, video])
-        );
 
         const savedCategory = localStorage.getItem("selectedCategory") || "chamber";
 
@@ -103,16 +60,10 @@ function displayCategory(category) {
     const selectedPieces = repertoire.filter(piece => piece.category === category);
 
     accordionButtons.forEach(button => {
-        button.classList.toggle("active", button.dataset.category === category);
+        const isActive = button.dataset.category === category;
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-expanded", String(isActive));
     });
-
-    if (libraryHeading) {
-        libraryHeading.textContent = getCategoryTitle(category);
-    }
-
-    if (libraryDescription) {
-        libraryDescription.textContent = categoryDescriptions[category];
-    }
 
     displayCards(selectedPieces);
 }
@@ -191,12 +142,5 @@ if (closeDialog) {
     });
 }
 
-function getCategoryTitle(category) {
-    if (category === "chamber") return "Chamber Works";
-    if (category === "solo") return "Solo Works";
-    if (category === "symphonic") return "Symphonic Works";
-
-    return "Listening Library";
-}
 
 loadRepertoire();

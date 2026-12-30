@@ -39,22 +39,34 @@ function renderEntries() {
   const container = document.getElementById("practice-list");
   if (!container) return;
 
-  container.innerHTML = "";
+  container.textContent = "";
 
   if (practiceEntries.length === 0) {
-    container.innerHTML = "<p>No practice entries yet.</p>";
+    const empty = document.createElement("p");
+    empty.textContent = "No practice entries yet.";
+    container.appendChild(empty);
     return;
   }
 
   practiceEntries.forEach(entry => {
     const div = document.createElement("div");
     div.className = "practice-entry";
-    div.innerHTML = `
-      <p><strong>${new Date(entry.date).toLocaleDateString()}</strong></p>
-      <p>Minutes: ${entry.minutes}</p>
-      <p>Focus: ${entry.focus}</p>
-      <p>${entry.notes}</p>
-    `;
+
+    const date = document.createElement("p");
+    const dateStrong = document.createElement("strong");
+    dateStrong.textContent = new Date(entry.date).toLocaleDateString();
+    date.appendChild(dateStrong);
+
+    const minutes = document.createElement("p");
+    minutes.textContent = "Minutes: " + entry.minutes;
+
+    const focus = document.createElement("p");
+    focus.textContent = "Focus: " + entry.focus;
+
+    const notes = document.createElement("p");
+    notes.textContent = entry.notes;
+
+    div.append(date, minutes, focus, notes);
     container.appendChild(div);
   });
 }

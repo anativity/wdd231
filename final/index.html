@@ -6,15 +6,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 
-    <title>ANA Violin Studio</title>
+    <title>ANA C Studio</title>
 
     <meta name="description"
-        content="ANA Violin Studio offers violin instruction for students of all ages and experience levels. Explore lesson offerings and listening options for violin.">
-    <meta name="author" content="Amanda Adams">
-    <meta property="og:title" content="ANA Violin Studio">
+        content="ANA C Studio offers violin instruction for students of all ages and experience levels. Explore lesson offerings and listening options for violin.">
+    <meta name="author" content="Amanda Carlson">
+    <meta property="og:title" content="ANA C Studio">
     <meta property="og:description"
-        content="Discover violin lessons, curated listening experiences, and musical guidance through ANA Violin Studio.">
-    <meta property="og:image" content="https://anativity.github.io/wdd231/final/images/hero.svg">
+        content="Discover violin lessons, curated listening experiences, and musical guidance through ANA C Studio.">
+    <meta property="og:image" content="https://anativity.github.io/wdd231/final/images/share-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Amanda Carlson playing the violin">
+    <meta name="twitter:card" content="summary_large_image">
     <meta property="og:url" content="https://anativity.github.io/wdd231/final/index.html">
     <meta property="og:type" content="website">
 
@@ -35,14 +39,16 @@
     <header>
 
         <a href="index.html">
-            <img src="images/hero.svg" alt="ANA Violin Studio Logo" class="logo">
+            <img src="images/hero.svg" alt="ANA C Studio Logo" class="logo">
         </a>
 
         <button id="menu-button" aria-label="Menu"></button>
         <nav id="nav-menu">
-            <a href="index.html" class="active">Home</a>
+            <a href="index.html" aria-current="page">Home</a>
             <a href="listening-library.html">Listening Library</a>
             <a href="lessons.html">Lessons</a>
+            <a href="basics.html">Violin Basics</a>
+            <a href="contact.html">Contact</a>
         </nav>
     </header>
 
@@ -50,7 +56,7 @@
         <section class="hero">
             <img src="images/hero-violin.jpg" alt="Violin on a soft background">
             <div class="hero-box">
-                <h1>Welcome to ANA Violin Studio</h1>
+                <h1>Welcome to ANA C Studio</h1>
                 <p>Learn, grow, and enjoy the beauty of music through
                     personalized violin lessons.</p>
             </div>
@@ -58,31 +64,35 @@
 
         <section class="intro">
             <h2>Begin Your Musical Journey</h2>
-            <p>Whether you’re just starting or returning to the
-                violin, ANA Violin Studio offers a warm, encouraging
-                environment.</p>
+            <p>Whether you’re just starting or returning to the violin,
+                ANA C Studio offers a warm, encouraging environment.</p>
             <p>
-                ANA Violin Studio welcomes students of all ages and from
-                beginners taking their very first lessons to advancing musicians
-                seeking to strengthen their technique and artistry.
+                The studio welcomes students of all ages, from first-time
+                beginners to advancing musicians who want to strengthen their
+                technique and artistry.
             </p>
             <p>
-                Whether preparing for auditions, orchestra participation, church
-                performances, special events, or simply learning for personal
-                fulfillment, ANA Violin Studio strives to help each student build confidence,
+                Whether you are preparing for auditions, orchestra, church
+                performances, or special events, or simply learning for personal
+                fulfillment, ANA C Studio helps each student build confidence,
                 develop healthy technique, and discover the lifelong joy of making
                 music.
             </p>
+            <div class="cta-container">
+                <a href="contact.html" class="lesson-button">
+                    Book a Free Introductory Lesson
+                </a>
+            </div>
         </section>
 
         <section class="about-section">
             <div class="about-content">
-                <img src="images/instructor.jpg" alt="Amanda Adams, violin instructor" loading="lazy">
+                <img src="images/instructor.jpg" alt="Amanda Carlson, violin instructor" loading="lazy">
 
                 <div class="about-text">
                     <h3>About the Owner</h3>
                     <p>
-                        Amanda Adams has been playing the violin for more than 30 years
+                        Amanda Carlson has been playing the violin for more than 30 years
                         and has shared her love of music through teaching for over 20
                         years. Her experience includes private instruction, sectionals,
                         orchestral performance, church music, weddings, funerals, and a
@@ -113,13 +123,7 @@
     </main>
 
     <footer>
-        <p>&copy; <span id="currentyear"></span> ANA Violin Studio</p>
-        <p>Last Modified: <span id="lastModified"></span></p>
-        <p>
-            <a href="https://youtu.be/zmUyy4h_i1U" target="_blank" rel="noopener noreferrer">
-                Project Demonstration Video
-            </a>
-        </p>
+        <p>&copy; <span id="currentyear"></span> ANA C Studio</p>
     </footer>
 </body>
 
